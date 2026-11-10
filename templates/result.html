@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortened</title>
+</head>
+
+<body style="text-align:center; padding-top:100px; font-family:Arial;">
+
+    <h1>🎉 URL Shortened Successfully!</h1>
+
+    <p>Your short URL:</p>
+
+    <input
+        type="text"
+        value="{{ short_url }}"
+        id="shortUrl"
+        readonly
+    >
+
+    <br><br>
+
+    <button onclick="copyURL()">
+        Copy URL
+    </button>
+
+    <br><br>
+
+    <a href="{{ short_url }}" target="_blank">
+        Open Short URL
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        Shorten Another URL
+    </a>
+
+    <script>
+        function copyURL() {
+            const url = document.getElementById("shortUrl");
+
+            navigator.clipboard.writeText(url.value);
+
+            alert("Short URL copied!");
+        }
+    </script>
+
+</body>
+</html>
