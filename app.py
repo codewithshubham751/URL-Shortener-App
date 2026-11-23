@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, redirect, render_template, request, url_for
 import string
 import secrets
 from urllib.parse import urlparse
@@ -40,7 +40,9 @@ def home():
         cursor.close()
         connection.close()
 
-        short_url = f"http://127.0.0.1:5000/{short_code}"
+        short_url = url_for(
+            "redirect_to_original", short_code=short_code, _external=True
+        )
 
         return render_template("result.html", short_url=short_url)
 
@@ -92,4 +94,4 @@ def contact():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
